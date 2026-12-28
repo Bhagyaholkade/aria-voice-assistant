@@ -117,7 +117,7 @@ export class RealtimeController {
   }
 
   // 3. Text -> speech in the given language, using the TTS_PROVIDER from .env.
-  @Post(['tts', 'speak'])
+  @Post('tts')
   async tts(
     @Body('text') text: string,
     @Body('language') language: string | undefined,

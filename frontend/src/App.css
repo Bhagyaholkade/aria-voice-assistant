@@ -861,7 +861,6 @@ button:disabled { opacity: 0.4; cursor: not-allowed; }
 @media (max-width: 640px) {
   .topbar { padding: 14px 16px; }
   .brand-sub { display: none; }
-  .popover { width: calc(100vw - 32px); }
   .transcript-inner { padding: 24px 18px 16px; }
   .line-assistant p { font-size: 16px; }
   .controls { gap: 16px; }

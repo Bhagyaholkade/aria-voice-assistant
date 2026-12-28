@@ -1,13 +1,4 @@
-
-import {
-  Controller,
-  Post,
-  Get,
-  Patch,
-  Delete,
-  Body,
-  Param,
-} from '@nestjs/common';
+import { Controller, Get, Param, Post } from '@nestjs/common';
 
 import { ConversationsService } from './conversations.service.js';
 
@@ -30,18 +21,5 @@ export class ConversationsController {
   @Get(':id')
   getConversationById(@Param('id') id: string) {
     return this.conversationsService.getConversationById(id);
-  }
-
-  @Patch(':id')
-  renameConversation(
-    @Param('id') id: string,
-    @Body('title') title: string,
-  ) {
-    return this.conversationsService.renameConversation(id, title);
-  }
-
-  @Delete(':id')
-  deleteConversation(@Param('id') id: string) {
-    return this.conversationsService.deleteConversation(id);
   }
 }

@@ -59,39 +59,6 @@ export class ConversationsService {
     return conversation;
   }
 
-  // Rename a conversation
-  async renameConversation(id: string, title: string) {
-    const conversation = await this.conversationRepository.findOne({
-      where: { id },
-    });
-
-    if (!conversation) {
-      throw new NotFoundException('Conversation not found');
-    }
-
-    conversation.title = title.trim();
-
-    return this.conversationRepository.save(conversation);
-  }
-
-  // Delete a conversation
-  async deleteConversation(id: string) {
-    const conversation = await this.conversationRepository.findOne({
-      where: { id },
-    });
-
-    if (!conversation) {
-      throw new NotFoundException('Conversation not found');
-    }
-
-    await this.conversationRepository.remove(conversation);
-
-    return {
-      message: 'Conversation deleted successfully',
-    };
-  }
-
-
   // Save a user or assistant message
   async addMessage(
     conversationId: string,
