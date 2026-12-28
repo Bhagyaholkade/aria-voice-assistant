@@ -20,6 +20,8 @@ imports: [
       username: configService.get<string>('DB_USERNAME'),
       password: configService.get<string>('DB_PASSWORD'),
       database: configService.get<string>('DB_DATABASE'),
+      // Hosted databases such as TiDB Cloud require an encrypted connection.
+      ssl: configService.get<string>('DB_SSL') === 'true' ? { minVersion: 'TLSv1.2', rejectUnauthorized: true } : undefined,
       autoLoadEntities: true,
       synchronize: true,
     }),
