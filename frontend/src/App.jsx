@@ -101,7 +101,8 @@ function App() {
   const [conversations, setConversations] = useState([]);
   const [conversationId, setConversationId] = useState(null);
   const [historyOpen, setHistoryOpen] = useState(false);
-  const [aboutOpen, setAboutOpen] = useState(false);
+  // The About page is the landing page; 'info' means it was opened from the top bar mid-chat.
+  const [aboutMode, setAboutMode] = useState('landing');
   const [error, setError] = useState('');
   const [detectedLanguage, setDetectedLanguage] = useState(null);
   const [notice, setNotice] = useState('');
@@ -577,11 +578,10 @@ function App() {
     sendMessage(input);
   };
 
-  // On startup, open the most recent conversation.
+  // On startup, load the history list; the chat itself starts empty.
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- state is set after async fetches
     loadConversations()
-      .then((list) => list[0] && loadConversation(list[0].id))
       .catch(() =>
         setError('Could not reach the backend. Check that it and MySQL are running.')
       );
@@ -592,7 +592,6 @@ function App() {
       audioContextRef.current?.close();
       micRef.current?.getTracks().forEach((track) => track.stop());
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // ---------- UI ----------
@@ -660,7 +659,7 @@ function App() {
         {hasMessages && <div className="topbar-status">{voiceStatus}</div>}
 
         <div className="top-actions">
-          <button className="icon-btn" onClick={() => setAboutOpen(true)} title="About Aria">
+          <button className="icon-btn" onClick={() => setAboutMode('info')} title="About Aria">
             <Icon name="info" />
           </button>
           <button
@@ -676,11 +675,15 @@ function App() {
         </div>
       </header>
 
-      {aboutOpen && (
+      {aboutMode && (
         <About
-          onClose={() => setAboutOpen(false)}
+          onClose={() => {
+            if (aboutMode === 'landing') newConversation();
+            setAboutMode(null);
+          }}
           onStart={() => {
-            setAboutOpen(false);
+            if (aboutMode === 'landing') newConversation();
+            setAboutMode(null);
             startVoice();
           }}
         />
