@@ -3,7 +3,8 @@ import './App.css';
 import MessageContent from './MessageContent.jsx';
 import About from './About.jsx';
 
-const API = 'http://127.0.0.1:3000';
+// Dev: the local backend. Production: the backend serves this app, so calls go to the same address.
+const API = import.meta.env.VITE_API_URL ?? (import.meta.env.DEV ? 'http://127.0.0.1:3000' : '');
 
 // Language codes returned by the backend (detected automatically).
 const LANGUAGE_NAMES = {

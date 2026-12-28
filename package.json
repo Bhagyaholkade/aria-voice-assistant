@@ -1,0 +1,11 @@
+{
+  "name": "aria-voice-assistant",
+  "private": true,
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "build": "npm ci --include=dev --prefix frontend && npm run build --prefix frontend && npm ci --include=dev --prefix backend && npm run build --prefix backend",
+    "start": "npm run start:prod --prefix backend"
+  }
+}
